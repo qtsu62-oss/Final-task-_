@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روبوتات الدردشة (Chatbots) | احمد صابر عبد الفتاح محمد</title>
+<meta name="description" content="صفحة بحثية عن روبوتات الدردشة: تعريفها، أنواعها، استخداماتها، مميزاتها وعيوبها.">
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#5b6577;
+    --accent:#1f6feb;
+    --accent-2:#0b3d91;
+    --line:#e2e8f0;
+  }
+  body.dark{
+    --bg:#0e1117;
+    --card:#161b22;
+    --text:#e6edf3;
+    --muted:#9aa7b8;
+    --accent:#58a6ff;
+    --accent-2:#1f6feb;
+    --line:#263041;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    line-height:1.9;
+    transition:background .3s, color .3s;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+  header{
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    color:#fff;
+    border-radius:18px;
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(15,45,110,.25);
+  }
+  header h1{margin:0 0 8px;font-size:26px;line-height:1.5}
+  header p{margin:4px 0;font-size:15px;opacity:.95}
+  .student{
+    display:inline-block;
+    margin-top:12px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;
+    padding:6px 16px;
+    font-size:14px;
+  }
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    margin:22px 0;
+  }
+  button{
+    font-family:inherit;
+    font-size:15px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--text);
+    padding:10px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:transform .15s, background .2s, color .2s;
+  }
+  button:hover{transform:translateY(-2px)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  #welcome{
+    display:none;
+    margin:0 0 22px;
+    padding:16px 18px;
+    border-radius:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-right:5px solid var(--accent);
+    font-size:16px;
+  }
+  section.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 20px 14px;
+    margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  h2{
+    font-size:20px;
+    margin:0 0 12px;
+    color:var(--accent);
+    border-bottom:2px solid var(--line);
+    padding-bottom:8px;
+  }
+  p{margin:0 0 12px;color:var(--text)}
+  ul,ol{margin:0 0 14px;padding-inline-start:22px}
+  li{margin-bottom:8px}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 16px;
+    font-size:15px;
+    overflow:hidden;
+    border-radius:12px;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:10px 12px;
+    text-align:right;
+  }
+  th{background:var(--accent);color:#fff;font-weight:600}
+  tbody tr:nth-child(even){background:rgba(31,111,235,.06)}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .tile{
+    background:rgba(31,111,235,.07);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px;
+  }
+  .tile h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+  .tile p{margin:0;font-size:14px;color:var(--muted)}
+  #refs{display:block}
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    margin-top:26px;
+    line-height:1.9;
+  }
+  @media (max-width:520px){
+    header h1{font-size:21px}
+    .wrap{padding:16px 12px 40px}
+    th,td{font-size:13px;padding:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>روبوتات الدردشة (Chatbots)<br>مفهومها وأنواعها واستخداماتها</h1>
+    <p>صفحة بحثية مقدمة في مقرر مهارات الحاسب وتقنية المعلومات</p>
+    <span class="student">احمد صابر عبد الفتاح محمد &nbsp;|&nbsp; سكشن 7 &nbsp;|&nbsp; الرقم المرجعي 2501215</span>
+  </header>
+
+  <div class="toolbar">
+    <button class="primary" onclick="sayHello()">اضغط لرسالة ترحيب</button>
+    <button onclick="toggleTheme()">الوضع الليلي</button>
+    <button onclick="toggleRefs()">إخفاء / إظهار المراجع</button>
+  </div>
+
+  <div id="welcome"></div>
+
+  <section class="card">
+    <h2>المقدمة</h2>
+    <p>
+      أصبحت روبوتات الدردشة جزءاً أساسياً من تجربة استخدام الإنترنت في السنوات الأخيرة، فهي تظهر في صفحات
+      المواقع وخدمة العملاء وتطبيقات المراسلة. يعتمد عليها كثير من المؤسسات لتقديم إجابات سريعة على
+      استفسارات المستخدمين على مدار الساعة، دون الحاجة إلى تدخل بشري في كل مرة.
+    </p>
+    <p>
+      وتتناول هذه الصفحة تعريف روبوتات الدردشة، وأنواعها المختلفة، وأهم مجالات استخدامها، مع بيان
+      مميزاتها وعيوبها، وأمثلة على أشهرها.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>ما هو روبوت الدردشة؟</h2>
+    <p>
+      روبوت الدردشة (Chatbot) هو برنامج حاسوبي يحاكي المحادثة البشرية، ويستطيع استقبال رسائل المستخدم
+      النصية أو الصوتية والرد عليها تلقائياً. تعتمد الروبوتات البسيطة على قواعد وكلمات مفتاحية محددة،
+      بينما تعتمد الروبوتات المتقدمة على تقنيات الذكاء الاصطناعي ومعالجة اللغة الطبيعية لفهم نية
+      المستخدم والرد بشكل مناسب.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>أنواع روبوتات الدردشة</h2>
+    <div class="grid">
+      <div class="tile">
+        <h3>١. روبوتات قائمة على القواعد</h3>
+        <p>تعمل بقواعد ثابتة وكلمات مفتاحية، وتكون الإجابات محددة مسبقاً. مناسبة للأسئلة المتكررة البسيطة.</p>
+      </div>
+      <div class="tile">
+        <h3>٢. روبوتات ذكية</h3>
+        <p>تعتمد على الذكاء الاصطناعي وتتعلم من المحادثات السابقة، وتفهم صياغات مختلفة للسؤال نفسه.</p>
+      </div>
+      <div class="tile">
+        <h3>٣. روبوتات هجينة</h3>
+        <p>تجمع بين القواعد والإجابات الذكية، وتحوّل المحادثة إلى موظف بشري عند الحاجة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>أهم مجالات الاستخدام</h2>
+    <ul>
+      <li>خدمة العملاء والإجابة عن الاستفسارات على مدار الساعة.</li>
+      <li>المساعدة في التسوق الإلكتروني وتتبع الطلبات.</li>
+      <li>المجال التعليمي: الإجابة عن أسئلة الطلاب وشرح المقررات.</li>
+      <li>الخدمات المصرفية والاستعلام عن الأرصدة والعمليات.</li>
+      <li>المجال الصحي: حجز المواعيد وتقديم إرشادات أولية.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>المميزات والعيوب</h2>
+    <table>
+      <thead>
+        <tr><th>المميزات</th><th>العيوب</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>متاح طوال اليوم دون انقطاع</td>
+          <td>قد يخطئ في فهم الأسئلة المعقدة</td>
+        </tr>
+        <tr>
+          <td>سرعة في الرد وتقليل وقت الانتظار</td>
+          <td>لا يمتلك تعاطفاً بشرياً في الحالات الحساسة</td>
+        </tr>
+        <tr>
+          <td>تقليل تكلفة خدمة العملاء</td>
+          <td>يحتاج تطويراً مستمراً وتحديثاً للبيانات</td>
+        </tr>
+        <tr>
+          <td>معالجة عدد كبير من المحادثات في وقت واحد</td>
+          <td>مخاطر الخصوصية عند تخزين بيانات المستخدمين</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>أمثلة على روبوتات مشهورة</h2>
+    <ol>
+      <li>ChatGPT: مساعد محادثة يعتمد على نماذج لغوية كبيرة.</li>
+      <li>Gemini: مساعد ذكي مدمج في خدمات جوجل.</li>
+      <li>روبوتات خدمة العملاء في المواقع المصرفية والشركات.</li>
+      <li>روبوتات المراسلة داخل تطبيقات مثل واتساب وتيليجرام.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>الخاتمة</h2>
+    <p>
+      روبوتات الدردشة أداة تقنية فعالة تسهّل التواصل بين المؤسسات والمستخدمين وتوفّر الوقت والجهد،
+      غير أنها لا تغني عن العنصر البشري في الحالات التي تحتاج إلى حكم أو تعاطف. ولذلك فإن الاستخدام
+      الأمثل هو الجمع بين سرعة الروبوت وخبرة الإنسان.
+    </p>
+  </section>
+
+  <section class="card" id="refs">
+    <h2>المراجع</h2>
+    <ol>
+      <li>موسوعة ويكيبيديا العربية: روبوت محادثة.</li>
+      <li>موسوعة Britannica: Chatbot.</li>
+      <li>تقارير ومراجع إلكترونية عن تطبيقات الذكاء الاصطناعي في خدمة العملاء.</li>
+    </ol>
+  </section>
+
+  <footer>
+    إعداد الطالب: احمد صابر عبد الفتاح محمد<br>
+    سكشن 7 &nbsp;|&nbsp; الرقم المرجعي 2501215
+  </footer>
+
+</div>
+
+<script>
+  function sayHello() {
+    var box = document.getElementById('welcome');
+    var now = new Date();
+    var hour = now.getHours();
+    var greet = hour < 12 ? 'صباح الخير' : (hour < 18 ? 'مساء الخير' : 'مساء الخير');
+    box.textContent = greet + '، أهلاً بك في صفحة البحث عن روبوتات الدردشة. تقدر تقرأ الأقسام بالترتيب أو تستخدم زر إخفاء المراجع.';
+    box.style.display = 'block';
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+
+  function toggleRefs() {
+    var refs = document.getElementById('refs');
+    refs.style.display = (refs.style.display === 'none') ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
